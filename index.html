@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUFFY EARN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
+header{background:#17243a;padding:22px;text-align:center}
+header h1{color:#36d399;margin:0}
+header p{color:#bdc9d9}
+main{max-width:500px;margin:auto;padding:18px}
+.card{background:#1c2b42;padding:20px;border-radius:14px;margin:15px 0}
+input{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
+button{background:#36d399;color:#102033;border:0;padding:13px;border-radius:8px;font-weight:bold;width:100%;margin-top:10px}
+.task{border-bottom:1px solid #394960;padding:12px 0}
+.small{color:#bdc9d9;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>LUFFY EARN</h1>
+<p>Earn. Connect. Grow.</p>
+</header>
+
+<main>
+<section id="register" class="card">
+<h2>Create Account</h2>
+<input id="name" placeholder="Full name">
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Create password">
+<button onclick="register()">Register</button>
+<p class="small">Already registered?</p>
+<button onclick="showLogin()">Login</button>
+</section>
+
+<section id="login" class="card hidden">
+<h2>Welcome Back</h2>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="showRegister()">Create Account</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Welcome, <span id="username"></span>!</h2>
+<p>Your earnings balance</p>
+<h1 id="balance">K0.00</h1>
+<p class="small">Demo balance only. No real cash can be withdrawn yet.</p>
+</div>
+
+<div class="card">
+<h2>Available Tasks</h2>
+<div class="task">
+<strong>Daily Check-in</strong>
+<p class="small">Visit your dashboard daily.</p>
+<button onclick="task()">Complete Demo Task</button>
+</div>
+<div class="task">
+<strong>Refer Friends</strong>
+<p class="small">Share LUFFY EARN with friends.</p>
+<button onclick="share()">Share Platform</button>
+</div>
+</div>
+<button onclick="logout()">Logout</button>
+</section>
+</main>
+
+<script>
+function showLogin(){
+document.getElementById('register').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+function showRegister(){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('register').classList.remove('hidden');
+}
+function register(){
+let name=document.getElementById('name').value.trim();
+let email=document.getElementById('email').value.trim();
+let password=document.getElementById('password').value;
+if(!name||!email||password.length<8){
+alert('Enter all details. Password must have at least 8 characters.');
+return;
+}
+let users=JSON.parse(localStorage.getItem('luffyUsers')||'{}');
+if(users[email]){
+alert('Account already exists. Please login.');
+return;
+}
+users[email]={name,password};
+localStorage.setItem('luffyUsers',JSON.stringify(users));
+openDashboard(name);
+}
+function login(){
+let email=document.getElementById('loginEmail').value.trim();
+let password=document.getElementById('loginPassword').value;
+let users=JSON.parse(localStorage.getItem('luffyUsers')||'{}');
+if(users[email]&&users[email].password===password){
+openDashboard(users[email].name);
+}else{
+alert('Incorrect login details.');
+}
+}
+function openDashboard(name){
+document.getElementById('register').classList.add('hidden');
+document.getElementById('login').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('username').textContent=name;
+}
+function task(){
+alert('Demo task completed. No real money has been earned.');
+}
+function share(){
+if(navigator.share){
+navigator.share({title:'LUFFY EARN',text:'Join LUFFY EARN!'});
+}else{
+alert('Share LUFFY EARN with your friends.');
+}
+}
+function logout(){
+document.getElementById('dashboard').classList.add('hidden');
+showLogin();
+}
+</script>
+</body>
+</html>
